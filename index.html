@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weather (Pro)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="container">
+  <h1>Weather</h1>
+
+  <!-- Search -->
+  <form id="weather-form" autocomplete="off" novalidate>
+    <label for="q" class="sr-only">Location</label>
+    <input id="q" name="q" type="text" placeholder="Enter city or 'lat,lon' (e.g., London or 16.52,80.63)" required />
+    <button type="submit" aria-label="Get weather">Get</button>
+  </form>
+
+  <!-- History -->
+  <div class="history" id="history"></div>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <!-- Result -->
+  <section id="result" class="card hidden" aria-live="polite">
+    <div class="row">
+      <div>
+        <p id="cityName" class="city">—</p>
+        <p id="updated" class="meta">—</p>
+      </div>
+      <div class="icon-wrap">
+        <img id="wIcon" class="icon" alt="weather icon" />
+        <p id="temp" class="temp">—°C</p>
+      </div>
+    </div>
+    <div class="details">
+      <span id="cond">—</span>
+      <span id="feels">Feels like —°C</span>
+      <span id="humid">Humidity —%</span>
+      <span id="wind">Wind — km/h</span>
+    </div>
+  </section>
+
+  <footer style="margin-top:10px">
+    <small>Powered by WeatherAPI.com • Metric (°C) • <button id="use-gps" class="tag clear" type="button">📍 Use my location</button></small>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
